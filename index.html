@@ -3,206 +3,410 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Empowered by Krissy — Luxury hair care, hand-poured soy candles, energy bracelets, and crystals." />
-  <title>Empowered by Krissy | Hair, Candles, Bracelets &amp; Crystals</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Empowered Boutique | Candles, Crystals &amp; Self-Care</title>
+  <style>
+    :root {
+      --bg: #0f0a14;
+      --surface: #1a1122;
+      --surface-hover: #241830;
+      --border: #3a2347;
+      --purple: #9b59b6;
+      --purple-light: #d2b4de;
+      --crimson: #c81d4e;
+      --text: #f7f3fa;
+      --text-muted: #c2b2cd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(200, 29, 78, 0.18), transparent 45%),
+                  radial-gradient(circle at top left, rgba(155, 89, 182, 0.2), transparent 50%);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+
+    .brand span {
+      color: var(--crimson);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(200, 29, 78, 0.16);
+      color: #ff94b2;
+      border: 1px solid rgba(200, 29, 78, 0.4);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, var(--crimson), var(--purple));
+      color: #ffffff;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    /* Category Filter Tabs */
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0 36px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--purple);
+      color: #ffffff;
+      border-color: var(--purple-light);
+    }
+
+    /* Product Grid */
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 24px;
+      padding-bottom: 72px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .product-card:hover {
+      border-color: var(--crimson);
+      background: var(--surface-hover);
+      transform: translateY(-4px);
+    }
+
+    /* Crisp 1:1 Image Container */
+    .product-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #140d1b;
+      margin-bottom: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .product-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--purple-light);
+      margin-bottom: 4px;
+    }
+
+    .product-info h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .product-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .price {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .buy-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--crimson);
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .buy-btn:hover {
+      background: #e0245e;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Zebra Accent Top Ribbon -->
-  <div class="zebra-ribbon" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand-lockup">
-        <span class="brand-kicker">Curated by Krissy</span>
-        <h1 class="animated-brand">Empowered</h1>
-        <p class="brand-sub">Hair &bull; Hand-Poured Candles &bull; Energy Bracelets &bull; Crystals</p>
-      </div>
-
-      <button class="bag-pill" id="open-bag-btn" type="button" aria-label="View Order Bag">
-        Shopping Bag (<span id="bag-count">0</span>)
-      </button>
+  <header>
+    <div class="container nav">
+      <div class="brand">Empowered <span>Boutique</span></div>
+      <nav class="nav-links">
+        <a href="#shop">Shop</a>
+        <a href="https://hexagani.github.io/Empowered/" target="_blank" rel="noopener">Main Site</a>
+      </nav>
     </div>
-
-    <!-- Primary Interactive Page Tabs -->
-    <nav class="tab-nav" aria-label="Main Store Navigation">
-      <div class="container tab-list" role="tablist">
-        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="shop">Shop</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="crystals">Crystals</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">About Us</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="policies">Policies</button>
-        <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Checkout &amp; Contact</button>
-      </div>
-    </nav>
   </header>
 
   <main class="container">
-
-    <!-- TAB 1: SHOP -->
-    <section id="tab-shop" class="tab-panel active" role="tabpanel">
-      <div class="panel-header">
-        <div>
-          <h2>Shop the Collection</h2>
-          <p>Browse current drops, select quantities, and check out through your shopping bag.</p>
-        </div>
-        <div class="filter-bar" role="group" aria-label="Filter Products">
-          <button class="filter-btn active" data-category="All" type="button">All</button>
-          <button class="filter-btn" data-category="Hair" type="button">Hair</button>
-          <button class="filter-btn" data-category="Candles" type="button">Candles</button>
-          <button class="filter-btn" data-category="Bracelets" type="button">Bracelets</button>
-          <button class="filter-btn" data-category="Crystals" type="button">Crystals</button>
-        </div>
-      </div>
-
-      <div id="product-grid" class="product-grid"></div>
+    <section class="hero">
+      <div class="badge">Handcrafted Wellness &amp; Energy</div>
+      <h1>Elevate Your Daily Ritual</h1>
+      <p>
+        Hand-poured soy candles, curated crystal bracelets, everyday hair essentials, and self-care bundles designed to keep your space grounded and glowing.
+      </p>
+      <a href="#shop" class="cta-btn">Browse Collection &darr;</a>
     </section>
 
-    <!-- TAB 2: CRYSTALS & STONES -->
-    <section id="tab-crystals" class="tab-panel" role="tabpanel" hidden>
-      <div class="zebra-card-frame">
-        <div class="glass-card">
-          <span class="status-pill">Authentic Stones &bull; VIP Restock List</span>
-          <h2>The Crystal &amp; Stone Vault</h2>
-          <p class="lead-text">
-            Our crystal necklaces sold out completely! Because authentic, high-grade stones are sourced carefully in small batches, join the VIP waitlist below to get first dibs as soon as the next drop lands.
-          </p>
-          <div id="crystal-grid" class="crystal-grid"></div>
-        </div>
-      </div>
-    </section>
+    <section id="shop">
+      <h2 class="section-title">Featured Essentials</h2>
 
-    <!-- TAB 3: ABOUT US -->
-    <section id="tab-about" class="tab-panel" role="tabpanel" hidden>
-      <div class="zebra-card-frame">
-        <div class="glass-card">
-          <span class="status-pill">Our Story</span>
-          <h2>Stepping Into Your Power</h2>
-          <p class="lead-text">
-            <strong>Empowered</strong> was created by Krissy around one simple belief: how you show up in the world starts with how you care for your crown, your space, and your energy.
-          </p>
-          <div class="about-grid">
-            <div class="about-block">
-              <h3>Crown &amp; Beauty</h3>
-              <p>From sleek hair essentials to statement wristwear, every piece is chosen to help you walk into every room feeling confident and put-together.</p>
+      <div class="filter-bar">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
+        <button class="filter-btn" onclick="filterProducts('candles', this)">Candles</button>
+        <button class="filter-btn" onclick="filterProducts('crystals', this)">Bracelets &amp; Crystals</button>
+        <button class="filter-btn" onclick="filterProducts('hair', this)">Hair Care</button>
+        <button class="filter-btn" onclick="filterProducts('bundles', this)">Bundles</button>
+      </div>
+
+      <div class="product-grid" id="productGrid">
+
+        <!-- Candle Card -->
+        <article class="product-card" data-category="candles">
+          <div>
+            <div class="product-img-wrap">
+              <img src="images/soy-candle.jpg" alt="Hand-poured amber glass soy candle with lavender sprigs" loading="lazy" />
             </div>
-            <div class="about-block">
-              <h3>Scent &amp; Intention</h3>
-              <p>Our hand-poured candles and natural crystal collections bring calm, warmth, and main-character energy to your daily reset.</p>
-            </div>
-            <div class="about-block">
-              <h3>Built From Resilience</h3>
-              <p>Born out of a season of fresh starts, new spaces, and rebuilding from the ground up, Empowered is a reminder that your next chapter is always your strongest.</p>
+            <div class="product-info">
+              <div class="product-tag">Candles</div>
+              <h3>Lavender &amp; Amber Soy Candle</h3>
+              <p>Hand-poured natural soy wax for calm evening rituals and cozy ambiance.</p>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+          <div class="product-footer">
+            <span class="price">$22</span>
+            <button class="buy-btn">View Item</button>
+          </div>
+        </article>
 
-    <!-- TAB 4: STORE POLICIES -->
-    <section id="tab-policies" class="tab-panel" role="tabpanel" hidden>
-      <div class="zebra-card-frame">
-        <div class="glass-card">
-          <span class="status-pill">Transparency &amp; Care</span>
-          <h2>Store Policies &amp; Product Care</h2>
-          <div class="policy-list">
-            <div class="policy-item">
-              <h3>Processing &amp; Shipping</h3>
-              <p>In-stock candles, bracelets, and hair items ship within <strong>2–4 business days</strong>. Custom bracelet sizing or bundle requests take <strong>3–5 business days</strong>. Tracking is sent as soon as your package drops.</p>
+        <!-- Crystal Bracelets Card -->
+        <article class="product-card" data-category="crystals">
+          <div>
+            <div class="product-img-wrap">
+              <img src="images/crystal-bracelets.jpg" alt="Rose quartz and amethyst beaded crystal bracelets" loading="lazy" />
             </div>
-            <div class="policy-item">
-              <h3>Returns &amp; Hygiene Policy</h3>
-              <p>For hygiene and safety reasons, <strong>all hair products, worn bracelets, and lit candles are final sale</strong>. If an item arrives damaged in transit, reach out within 48 hours with a photo for a replacement or store credit.</p>
-            </div>
-            <div class="policy-item">
-              <h3>Candle Burn Safety</h3>
-              <p>Trim your wick to <strong>1/4 inch</strong> before every burn. On your first light, allow the wax to melt all the way to the edges (2–3 hours) to prevent tunneling. Never leave a burning candle unattended.</p>
-            </div>
-            <div class="policy-item">
-              <h3>Bracelet &amp; Stone Care</h3>
-              <p>Roll stretch bracelets gently over your wrist rather than pulling, and keep natural stones away from harsh perfumes or prolonged water exposure to preserve their shine.</p>
+            <div class="product-info">
+              <div class="product-tag">Bracelets &amp; Crystals</div>
+              <h3>Rose Quartz &amp; Amethyst Bracelets</h3>
+              <p>Hand-strung crystal duo crafted for grounding, calm, and daily balance.</p>
             </div>
           </div>
-        </div>
+          <div class="product-footer">
+            <span class="price">$28</span>
+            <button class="buy-btn">View Item</button>
+          </div>
+        </article>
+
+        <!-- Hair Care Card -->
+        <article class="product-card" data-category="hair">
+          <div>
+            <div class="product-img-wrap">
+              <img src="images/hair-care-set.jpg" alt="Natural golden hair oil bottle and purple satin scrunchie" loading="lazy" />
+            </div>
+            <div class="product-info">
+              <div class="product-tag">Hair Care</div>
+              <h3>Everyday Hair Ritual Set</h3>
+              <p>Nourishing golden hair oil paired with a soft, snag-free purple satin scrunchie.</p>
+            </div>
+          </div>
+          <div class="product-footer">
+            <span class="price">$24</span>
+            <button class="buy-btn">View Item</button>
+          </div>
+        </article>
+
+        <!-- Self-Care Bundle Card -->
+        <article class="product-card" data-category="bundles">
+          <div>
+            <div class="product-img-wrap">
+              <img src="images/ritual-bundle.jpg" alt="Self-care bundle with amethyst cluster, rose quartz, candle, and silk pouch" loading="lazy" />
+            </div>
+            <div class="product-info">
+              <div class="product-tag">Bundles</div>
+              <h3>The Empowered Ritual Bundle</h3>
+              <p>Amethyst cluster, rose quartz stone, mini soy candle, and satin keepsake pouch.</p>
+            </div>
+          </div>
+          <div class="product-footer">
+            <span class="price">$45</span>
+            <button class="buy-btn">View Item</button>
+          </div>
+        </article>
+
       </div>
     </section>
-
-    <!-- TAB 5: CHECKOUT & ORDER REQUEST -->
-    <section id="tab-contact" class="tab-panel" role="tabpanel" hidden>
-      <div class="zebra-card-frame">
-        <div class="glass-card">
-          <span class="status-pill">Order Checkout &amp; Inquiries</span>
-          <h2>Complete Your Order</h2>
-          <p class="lead-text">
-            Items from your <strong>Shopping Bag</strong> auto-fill below. Pick your preferred payment option and submit your order so Krissy can confirm your total and send your payment link!
-          </p>
-
-          <form id="contact-form" class="contact-form">
-            <div class="form-group">
-              <label for="customer-name">Full Name</label>
-              <input type="text" id="customer-name" placeholder="Enter your full name" required />
-            </div>
-
-            <div class="form-group">
-              <label for="customer-contact">Email, Phone Number, or Instagram Handle</label>
-              <input type="text" id="customer-contact" placeholder="you@email.com or @yourhandle" required />
-            </div>
-
-            <div class="form-group">
-              <label for="payment-method">Preferred Payment Method</label>
-              <select id="payment-method">
-                <option value="Cash App">Cash App</option>
-                <option value="Zelle">Zelle</option>
-                <option value="Apple Pay">Apple Pay</option>
-                <option value="Card Invoice">Card Invoice (Email/Text Link)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="delivery-method">Delivery or Local Pickup</label>
-              <input type="text" id="delivery-method" placeholder="Shipping (include City, State & ZIP) or Local Pickup" required />
-            </div>
-
-            <div class="form-group">
-              <label for="order-notes">Order Summary &amp; Custom Notes (Wrist Size, Scents, etc.)</label>
-              <textarea id="order-notes" rows="5" placeholder="Add items from the Shop tab or type what you'd like to order..."></textarea>
-            </div>
-
-            <button type="submit" class="btn-primary">Place Order Request ✨</button>
-          </form>
-          <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Slide-Over Shopping Bag Drawer -->
-  <aside id="bag-drawer" class="bag-drawer" aria-hidden="true" aria-label="Your Shopping Bag">
-    <div class="bag-drawer-inner">
-      <div class="bag-header">
-        <h3>Your Shopping Bag</h3>
-        <button id="close-bag-btn" class="close-btn" type="button" aria-label="Close Bag">&times;</button>
-      </div>
-      <div id="bag-items" class="bag-items"></div>
-      <div class="bag-footer">
-        <div class="bag-total-row">
-          <span>Subtotal:</span>
-          <strong id="bag-total">$0.00</strong>
-        </div>
-        <button id="checkout-inquiry-btn" class="btn-primary full-width" type="button">
-          Proceed to Checkout &rarr;
-        </button>
-      </div>
-    </div>
-  </aside>
-
-  <footer class="site-footer">
+  <footer>
     <div class="container">
-      <p>&copy; 2026 <strong>Empowered</strong> by Krissy &bull; All Rights Reserved</p>
+      <p>&copy; 2026 Empowered Boutique &bull; Designed &amp; built with care.</p>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script>
+    function filterProducts(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
 </body>
 </html>
